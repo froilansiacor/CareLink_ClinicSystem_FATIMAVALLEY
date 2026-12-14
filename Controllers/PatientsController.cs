@@ -28,6 +28,7 @@ namespace ClinicSystem.Controllers
             if (id == null) return NotFound();
             var patient = _store.GetPatient(id.Value);
             if (patient == null) return NotFound();
+            ViewBag.Consultations = _store.GetPatientConsultations(patient.PatientId);
             return View(patient);
         }
 
@@ -78,15 +79,27 @@ namespace ClinicSystem.Controllers
             if (id == null) return NotFound();
             var patient = _store.GetPatient(id.Value);
             if (patient == null) return NotFound();
+            ViewBag.ActiveCount = _store.ActiveAppointmentCount(id.Value);
+            ViewBag.HistoryCount = _store.HistoryCount(id.Value);
             return View(patient);
         }
 
         [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            if (_store.PatientHasAppointments(id))
+            if (_store.GetPatient(id) == null)
             {
-                TempData["Error"] = "Cannot delete this patient because they still have appointments.";
+                TempData["Error"] = "That patient no longer exists.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Only ongoing (Pending or Accepted) appointments block the delete.
+            // Cancelled, declined and completed ones are history and are removed with the patient.
+            var active = _store.ActiveAppointmentCount(id);
+            if (active > 0)
+            {
+                TempData["Error"] = $"Cannot delete this patient: {active} pending or accepted appointment(s) are still open. " +
+                                    "Cancel or complete them first.";
                 return RedirectToAction(nameof(Index));
             }
 

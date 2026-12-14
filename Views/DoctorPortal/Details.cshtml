@@ -3,6 +3,7 @@
     ViewData["Title"] = "Appointment";
     var past = (List<Appointment>)ViewBag.PastVisits;
     var p = Model.Patient;
+    var record = ViewBag.Record as ClinicSystem.Models.ConsultationRecord;
     var canConsult = Model.Status == AppointmentStatus.Accepted || Model.Status == AppointmentStatus.Completed;
 }
 
@@ -72,19 +73,29 @@
         {
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <h5 class="mb-1">Comment and prescription</h5>
-                    <p class="mb-3">The patient can read both from their own login.</p>
+                    <h5 class="mb-1">Consultation record</h5>
+                    <p class="mb-3">Saved in the patient's medical history. The patient can read the comment and prescription from their own login.</p>
 
                     <form asp-action="Consult" asp-route-id="@Model.AppointmentId" method="post">
+                        <div class="mb-3">
+                            <label for="diagnosis" class="form-label fw-semibold">Diagnosis</label>
+                            <input id="diagnosis" name="diagnosis" class="form-control" maxlength="200"
+                                   placeholder="e.g. Mild contact dermatitis" value="@record?.Diagnosis" />
+                        </div>
                         <div class="mb-3">
                             <label for="doctorComment" class="form-label fw-semibold">Doctor's comment</label>
                             <textarea id="doctorComment" name="doctorComment" class="form-control" rows="4" maxlength="500"
                                       placeholder="Diagnosis, advice, follow-up instructions...">@Model.DoctorComment</textarea>
                         </div>
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label for="prescription" class="form-label fw-semibold">Prescription</label>
                             <textarea id="prescription" name="prescription" class="form-control" rows="4" maxlength="500"
                                       placeholder="Medicine, dosage, how often and for how long...">@Model.Prescription</textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label for="followUpDate" class="form-label fw-semibold">Follow-up date (optional)</label>
+                            <input id="followUpDate" name="followUpDate" type="date" class="form-control"
+                                   value="@(record?.FollowUpDate?.ToString("yyyy-MM-dd"))" />
                         </div>
                         <div class="d-flex flex-wrap gap-2">
                             <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Save</button>

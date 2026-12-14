@@ -28,19 +28,19 @@ namespace ClinicSystem.Models
         public string Status { get; set; } = AppointmentStatus.Pending;
 
         [StringLength(500)]
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
 
         // Written by the doctor, visible to the patient
         [StringLength(500)]
         [Display(Name = "Doctor's Comment")]
-        public string DoctorComment { get; set; }
+        public string? DoctorComment { get; set; }
 
         [StringLength(500)]
-        public string Prescription { get; set; }
+        public string? Prescription { get; set; }
 
         // Filled in by the store for display
-        public Patient Patient { get; set; }
-        public Doctor Doctor { get; set; }
+        public Patient? Patient { get; set; }
+        public Doctor? Doctor { get; set; }
     }
 
     public static class AppointmentStatus

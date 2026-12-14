@@ -31,10 +31,10 @@ namespace ClinicSystem.Models
 
         [EmailAddress(ErrorMessage = "Enter a valid email address.")]
         [StringLength(100)]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
         [StringLength(200)]
-        public string Address { get; set; }
+        public string? Address { get; set; }
 
         // Filled in by the store when viewing a patient's details
         public List<Appointment> Appointments { get; set; } = new();

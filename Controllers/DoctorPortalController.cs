@@ -59,6 +59,7 @@ namespace ClinicSystem.Controllers
                 .OrderByDescending(a => a.AppointmentDate)
                 .ToList();
 
+            ViewBag.Record = _store.GetConsultationRecord(id);
             return View(appointment);
         }
 
@@ -108,7 +109,7 @@ namespace ClinicSystem.Controllers
         }
 
         [HttpPost, ValidateAntiForgeryToken]
-        public IActionResult Consult(int id, string doctorComment, string prescription, bool markCompleted = false)
+        public IActionResult Consult(int id, string diagnosis, string doctorComment, string prescription, DateTime? followUpDate, bool markCompleted = false)
         {
             var appointment = _store.GetDoctorAppointment(id, DoctorId);
             if (appointment == null) return NotFound();
@@ -125,7 +126,13 @@ namespace ClinicSystem.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
-            _store.SaveConsultation(id, DoctorId, doctorComment, prescription, markCompleted);
+            if ((diagnosis?.Length ?? 0) > 200)
+            {
+                TempData["Error"] = "The diagnosis must be 200 characters or fewer.";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            _store.SaveConsultation(id, DoctorId, diagnosis, doctorComment, prescription, followUpDate, markCompleted);
             TempData["Success"] = markCompleted
                 ? "Saved and marked as completed."
                 : "Comment and prescription saved.";

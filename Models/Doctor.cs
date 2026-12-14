@@ -18,6 +18,6 @@ namespace ClinicSystem.Models
         public string Phone { get; set; }
 
         [EmailAddress, StringLength(100)]
-        public string Email { get; set; }
+        public string? Email { get; set; }
     }
 }

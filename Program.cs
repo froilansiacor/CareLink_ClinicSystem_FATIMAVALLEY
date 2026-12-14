@@ -1,6 +1,6 @@
 using ClinicSystem.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 
 // Find the project folder (the one that holds wwwroot), even when the app is
 // started from the bin folder or by double-clicking the .exe.
@@ -21,12 +21,19 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 
 builder.Services.AddControllersWithViews();
 
-// MySQL database (connection string is in appsettings.json / appsettings.Development.json)
-var connectionString = builder.Configuration.GetConnectionString("ClinicDb")
-    ?? throw new InvalidOperationException("Missing connection string 'ClinicDb'.");
-builder.Services.AddDbContextFactory<ClinicDbContext>(options =>
-    options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 0))));
-builder.Services.AddSingleton<ClinicStore>();
+// MySQL database through Entity Framework Core
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? builder.Configuration.GetSection("ConnectionStrings").GetChildren().FirstOrDefault()?.Value
+    ?? throw new InvalidOperationException("No connection string found in appsettings.json.");
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseMySql(
+        connectionString,
+        ServerVersion.AutoDetect(connectionString)
+    ));
+
+// Data access used by the controllers (scoped, because the DbContext is scoped)
+builder.Services.AddScoped<ClinicStore>();
 
 // Cookie authentication for the Login page
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -38,6 +45,20 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 var app = builder.Build();
+
+// Add the sample doctors, patients, logins and appointments if the tables are empty
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        DbSeeder.Seed(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>());
+    }
+    catch (Exception ex)
+    {
+        // Usually means the tables don't exist yet: run Update-Database first.
+        app.Logger.LogError(ex, "Could not seed the database. Did you run Update-Database?");
+    }
+}
 
 if (!app.Environment.IsDevelopment())
 {

@@ -25,9 +25,10 @@ namespace ClinicSystem.Controllers
             return View();
         }
 
-        public IActionResult About() => View();
+        // About and Contact are only for visitors; signed-in users go back to their own home page
+        public IActionResult About() => User.Identity.IsAuthenticated ? RedirectToAction(nameof(Index)) : View();
 
-        public IActionResult Contact() => View();
+        public IActionResult Contact() => User.Identity.IsAuthenticated ? RedirectToAction(nameof(Index)) : View();
 
         public IActionResult Error() => View();
     }

@@ -10,10 +10,12 @@ namespace ClinicSystem.Controllers
     public class AccountController : Controller
     {
         private readonly ClinicStore _store;
+        private readonly IConfiguration _config;
 
-        public AccountController(ClinicStore store)
+        public AccountController(ClinicStore store, IConfiguration config)
         {
             _store = store;
+            _config = config;
         }
 
         // Step 1: choose Patient, Doctor or Admin
@@ -80,6 +82,41 @@ namespace ClinicSystem.Controllers
 
             TempData["Success"] = "Welcome to CareLink! Your account is ready. You can book your first appointment now.";
             return RedirectToAction("Index", "Portal");
+        }
+
+        // New doctors create their own account. The clinic gives them an access code, so
+        // that not just anybody can make a Doctor login. Change the code in appsettings.json
+        // ("DoctorRegistrationCode"); the default is CARELINK-DOCTOR.
+        [HttpGet]
+        public IActionResult RegisterDoctor()
+        {
+            if (User.Identity.IsAuthenticated) return RedirectToHome();
+            return View(new DoctorRegisterViewModel());
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> RegisterDoctor(DoctorRegisterViewModel model)
+        {
+            var expected = _config["DoctorRegistrationCode"];
+            if (string.IsNullOrWhiteSpace(expected)) expected = "CARELINK-DOCTOR";
+
+            if (!string.IsNullOrEmpty(model.AccessCode) && model.AccessCode.Trim() != expected)
+                ModelState.AddModelError(nameof(model.AccessCode), "That access code is not correct. Ask the clinic administrator.");
+
+            if (!string.IsNullOrWhiteSpace(model.Username) && _store.UsernameExists(model.Username.Trim()))
+                ModelState.AddModelError(nameof(model.Username), "That username is already taken.");
+
+            if (!ModelState.IsValid)
+            {
+                model.Password = model.ConfirmPassword = model.AccessCode = "";
+                return View(model);
+            }
+
+            var user = _store.RegisterDoctor(model);
+            await SignInAsync(user);
+
+            TempData["Success"] = "Welcome to CareLink, " + user.FullName + "! Your doctor account is ready.";
+            return RedirectToAction("Index", "DoctorPortal");
         }
 
         [HttpPost, ValidateAntiForgeryToken]

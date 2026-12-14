@@ -1,0 +1,99 @@
+@model DoctorRegisterViewModel
+@{
+    ViewData["Title"] = "Doctor Registration";
+}
+
+<div class="login-page">
+    <div class="row align-items-center gy-5">
+        <div class="col-lg-7">
+            <div class="eyebrow">New doctor</div>
+            <h1 class="login-title mt-2">Doctor registration</h1>
+            <p class="mb-4">Create your doctor account to accept appointments and write comments and prescriptions. You need the access code from the clinic.</p>
+
+            <form asp-action="RegisterDoctor" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+                <h6 class="form-section">Professional details</h6>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label fw-semibold"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="e.g. Dr. Juan Dela Cruz" autofocus />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Specialty" class="form-label fw-semibold"></label>
+                        <input asp-for="Specialty" class="form-control" placeholder="e.g. Pediatrics" />
+                        <span asp-validation-for="Specialty" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-semibold"></label>
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <h6 class="form-section">Login details</h6>
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <label asp-for="Username" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input asp-for="Username" class="form-control" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="AccessCode" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-key"></i></span>
+                            <input asp-for="AccessCode" class="form-control" autocomplete="off" />
+                        </div>
+                        <span asp-validation-for="AccessCode" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-yellow w-100">Create doctor account</button>
+            </form>
+
+            <p class="mt-3 mb-1">Already have an account? <a asp-action="SignIn" asp-route-role="Doctor" class="fw-semibold">Login</a></p>
+            <p class="mb-0">Are you a patient? <a asp-action="Register" class="fw-semibold">Register as a patient</a></p>
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="visual-wrap">
+                <div class="hero-visual">
+                    <img src="~/images/nurses.jpg" alt="Our friendly clinic team" />
+                </div>
+                <div class="float-card fc-1">
+                    <i class="bi bi-person-badge"></i>
+                    <div><strong>Join the clinic</strong>Manage your own appointments</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
