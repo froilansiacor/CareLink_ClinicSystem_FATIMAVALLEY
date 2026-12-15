@@ -2,8 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ClinicSystem.Models
 {
-    // One consultation record per appointment, written by the doctor.
-    // It is the medical history of a patient: diagnosis, advice, prescription and follow-up.
+    
     public class ConsultationRecord
     {
         public int ConsultationRecordId { get; set; }

@@ -36,7 +36,6 @@ namespace ClinicSystem.Models
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        // "Admin", "Doctor" or "Patient" (chosen on the previous screen)
         public string Role { get; set; }
     }
 }

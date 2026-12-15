@@ -2,8 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ClinicSystem.Models
 {
-    // What a patient fills in to request an appointment.
-    // The patient is taken from their login, never from the form.
+    
     public class BookAppointmentViewModel
     {
         [Required(ErrorMessage = "Please choose a doctor.")]

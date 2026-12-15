@@ -29,7 +29,7 @@ namespace ClinicSystem.Controllers
             return View(patient);
         }
 
-        // Book an appointment: choose a doctor, a date and time, and a reason
+        
         [HttpGet]
         public IActionResult Book(int? doctorId = null)
         {
@@ -55,7 +55,7 @@ namespace ClinicSystem.Controllers
             Appointment appointment = null;
             if (ModelState.IsValid)
             {
-                // The patient always comes from the login, so nobody can book for someone else
+                
                 appointment = new Appointment
                 {
                     PatientId = patientId,
@@ -81,7 +81,7 @@ namespace ClinicSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Cancel one of your own upcoming appointments
+        
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Cancel(int id)
         {

@@ -18,7 +18,7 @@ namespace ClinicSystem.Controllers
             _config = config;
         }
 
-        // Step 1: choose Patient, Doctor or Admin
+        
         [HttpGet]
         public IActionResult Login()
         {
@@ -26,7 +26,7 @@ namespace ClinicSystem.Controllers
             return View();
         }
 
-        // Step 2: sign-in form for the chosen role
+        
         [HttpGet]
         public IActionResult SignIn(string role, string returnUrl = null)
         {
@@ -58,7 +58,7 @@ namespace ClinicSystem.Controllers
             return RedirectToHome(user.Role);
         }
 
-        // New patients create their own account
+        
         [HttpGet]
         public IActionResult Register()
         {
@@ -84,9 +84,7 @@ namespace ClinicSystem.Controllers
             return RedirectToAction("Index", "Portal");
         }
 
-        // New doctors create their own account. The clinic gives them an access code, so
-        // that not just anybody can make a Doctor login. Change the code in appsettings.json
-        // ("DoctorRegistrationCode"); the default is CARELINK-DOCTOR.
+        
         [HttpGet]
         public IActionResult RegisterDoctor()
         {
@@ -128,7 +126,7 @@ namespace ClinicSystem.Controllers
 
         public IActionResult AccessDenied() => View();
 
-        // ---- helpers ----
+        
 
         private async Task SignInAsync(User user)
         {

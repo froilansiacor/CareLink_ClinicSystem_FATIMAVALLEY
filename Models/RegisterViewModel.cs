@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ClinicSystem.Models
 {
-    // Patient self-registration: creates a patient record and a login together
     public class RegisterViewModel
     {
         [Required(ErrorMessage = "First name is required.")]

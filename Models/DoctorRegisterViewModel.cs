@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ClinicSystem.Models
 {
-    // Doctor self-registration: creates a doctor record and a Doctor login together
     public class DoctorRegisterViewModel
     {
         [Required(ErrorMessage = "Full name is required.")]
@@ -38,7 +37,6 @@ namespace ClinicSystem.Models
         [Display(Name = "Confirm Password")]
         public string ConfirmPassword { get; set; } = "";
 
-        // Given by the clinic so that only real doctors can create a Doctor login
         [Required(ErrorMessage = "Enter the clinic access code.")]
         [DataType(DataType.Password)]
         [Display(Name = "Clinic Access Code")]

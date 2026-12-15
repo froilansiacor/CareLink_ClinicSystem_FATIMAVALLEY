@@ -16,14 +16,14 @@ namespace ClinicSystem.Controllers
             _store = store;
         }
 
-        // READ (list + filter by status)
+        
         public IActionResult Index(string status)
         {
             ViewData["Status"] = status;
             return View(_store.GetAppointments(status));
         }
 
-        // CREATE
+        
         public IActionResult Create()
         {
             var appointment = new Appointment { AppointmentDate = DateTime.Today.AddDays(1).AddHours(9) };
@@ -47,7 +47,7 @@ namespace ClinicSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // UPDATE
+        
         public IActionResult Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -77,7 +77,7 @@ namespace ClinicSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // DELETE
+        
         public IActionResult Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -94,7 +94,7 @@ namespace ClinicSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // ---- helpers ----
+        
 
         private void LoadDropdowns(Appointment a)
         {
@@ -103,7 +103,7 @@ namespace ClinicSystem.Controllers
             ViewBag.Statuses = new SelectList(AppointmentStatus.All, a.Status);
         }
 
-        // Business rules: no past bookings, and no double-booking the same doctor at the same time
+        
         private void ValidateSchedule(Appointment a, bool isNew)
         {
             if (isNew && a.AppointmentDate < DateTime.Now)

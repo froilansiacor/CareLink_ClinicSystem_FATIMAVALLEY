@@ -15,14 +15,14 @@ namespace ClinicSystem.Controllers
             _store = store;
         }
 
-        // READ (list + search)
+        
         public IActionResult Index(string search)
         {
             ViewData["Search"] = search;
             return View(_store.GetPatients(search));
         }
 
-        // READ (single)
+       
         public IActionResult Details(int? id)
         {
             if (id == null) return NotFound();
@@ -32,7 +32,7 @@ namespace ClinicSystem.Controllers
             return View(patient);
         }
 
-        // CREATE
+        
         public IActionResult Create() => View(new Patient { DateOfBirth = DateTime.Today.AddYears(-20) });
 
         [HttpPost, ValidateAntiForgeryToken]
@@ -48,7 +48,7 @@ namespace ClinicSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // UPDATE
+        
         public IActionResult Edit(int? id)
         {
             if (id == null) return NotFound();

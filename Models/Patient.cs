@@ -36,7 +36,6 @@ namespace ClinicSystem.Models
         [StringLength(200)]
         public string? Address { get; set; }
 
-        // Filled in by the store when viewing a patient's details
         public List<Appointment> Appointments { get; set; } = new();
 
         [Display(Name = "Full Name")]

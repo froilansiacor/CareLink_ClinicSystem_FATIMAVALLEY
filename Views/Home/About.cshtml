@@ -2,31 +2,196 @@
     ViewData["Title"] = "About";
 }
 
-<h2 class="mb-3">About the Application</h2>
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <p>
-            The <strong>Clinic Appointment and Patient Management System</strong> helps clinic staff
-            register patients, schedule appointments with doctors and track visit status.
-        </p>
-        <ul>
-            <li>Built with ASP.NET Core MVC and Entity Framework Core</li>
-            <li>MySQL relational database (5 related tables)</li>
-            <li>Bootstrap 5 for the user interface</li>
-        </ul>
-    </div>
-</div>
+<style>
+    .cl-orange {
+        color: #e47350 !important;
+    }
 
-<h4>About the Author</h4>
-<div class="card shadow-sm">
-    <div class="card-body">
-        <p class="mb-1"><strong>Team Name:</strong> Fatima Valley Hackers</p>
-        <p class="mb-1"><strong>Developers:</strong> Froilan Nino Siacor</p>
-        <p class="mb-1">Khurt Emmanuel Zamora</p>
-        <p class="mb-1">Gwen Mark Tabora</p>
-        <p class="mb-1">Ghavryll Adrian Morales</p>
-        <p class="mb-1">Ralph Puerto</p>
-        <p class="mb-1"><strong>Course / Section:</strong> BSIT 3B</p>
-        <p class="mb-0"><strong>Instructor:</strong> Sir Jhan Fontanar and Sir Joshua Jakosalem</p>
+    .cl-carelink-title {
+        color: #14194a !important;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .cl-bg-orange {
+        background-color: #e47350 !important;
+        color: #ffffff !important;
+    }
+
+    .cl-header-card {
+        background-color: #ffffff;
+        border-top: 4px solid #e47350;
+    }
+
+    .cl-badge-soft {
+        background-color: #fff3ef;
+        color: #e47350;
+        border: 1px solid #f5c3b3;
+    }
+
+    .cl-badge-outline {
+        background-color: #ffffff;
+        color: #e47350;
+        border: 1px solid #e47350;
+    }
+
+    .cl-border-left {
+        border-left: 4px solid #e47350 !important;
+    }
+
+    .cl-testqua-row {
+        background-color: #fff6f3;
+        border: 1px solid #f5c3b3 !important;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- White & Coral-Orange Header Card -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 cl-header-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge cl-badge-soft fw-semibold px-3 py-2 rounded-pill">
+                    CareLink Clinic System
+                </span>
+                <span class="badge cl-badge-outline fw-semibold px-3 py-2 rounded-pill">
+                    BSIT 3B • Academic Project
+                </span>
+            </div>
+            <h1 class="display-6 fw-bold cl-carelink-title mb-2">Clinic Appointment &amp; Patient Management System</h1>
+            <p class="lead text-secondary mb-0">
+                Streamlining patient registration, doctor scheduling, and real-time visit tracking for modern clinic operations.
+            </p>
+        </div>
+    </div>
+
+    <!-- About the Application -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+        <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+            <h4 class="fw-bold cl-orange mb-0">About the Application</h4>
+        </div>
+        <div class="card-body px-4 pb-4">
+            <p class="text-secondary mb-4">
+                The <strong class="text-dark">Clinic Appointment and Patient Management System</strong> helps clinic staff
+                efficiently register patients, schedule appointments with doctors, and monitor visit statuses from check-in to completion.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="p-3 rounded-3 bg-white border h-100 cl-border-left">
+                        <div class="fw-bold cl-orange mb-1">Backend &amp; Architecture</div>
+                        <div class="small text-secondary">ASP.NET Core MVC &amp; Entity Framework Core</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded-3 bg-white border h-100 cl-border-left">
+                        <div class="fw-bold cl-orange mb-1">Relational Database</div>
+                        <div class="small text-secondary">MySQL Database (5 normalized, related tables)</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded-3 bg-white border h-100 cl-border-left">
+                        <div class="fw-bold cl-orange mb-1">Frontend UI</div>
+                        <div class="small text-secondary">Responsive Bootstrap 5 interface</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About the Team & Course Info -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white">
+        <div class="card-header bg-white border-bottom-0 pt-4 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h4 class="fw-bold cl-orange mb-0">About the Team</h4>
+                <small class="text-secondary">Team Name: <strong class="text-dark">Fatima Valley</strong></small>
+            </div>
+            <span class="badge cl-badge-soft fw-semibold px-3 py-2 rounded-pill">
+                Course / Section: BSIT 3B
+            </span>
+        </div>
+
+        <div class="card-body px-4 pb-4">
+            <h6 class="text-uppercase text-secondary fw-bold small mb-3">Developers &amp; Contributors</h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white">
+                        <div>
+                            <div class="fw-semibold text-dark">Froilan Nino Siacor</div>
+                            <div class="small text-secondary">Developer</div>
+                        </div>
+                        <span class="badge cl-badge-outline px-3 py-2 rounded-pill">ELDNET &amp; TESTQUA</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white">
+                        <div>
+                            <div class="fw-semibold text-dark">Khurt Emmanuel Zamora</div>
+                            <div class="small text-secondary">Developer</div>
+                        </div>
+                        <span class="badge cl-badge-outline px-3 py-2 rounded-pill">ELDNET &amp; TESTQUA</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white">
+                        <div>
+                            <div class="fw-semibold text-dark">Gwen Mark Tabora</div>
+                            <div class="small text-secondary">Developer</div>
+                        </div>
+                        <span class="badge cl-badge-outline px-3 py-2 rounded-pill">ELDNET &amp; TESTQUA</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white">
+                        <div>
+                            <div class="fw-semibold text-dark">Ghavryll Adrian Morales</div>
+                            <div class="small text-secondary">Developer</div>
+                        </div>
+                        <span class="badge cl-badge-outline px-3 py-2 rounded-pill">ELDNET &amp; TESTQUA</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-white">
+                        <div>
+                            <div class="fw-semibold text-dark">John Christian Potot</div>
+                            <div class="small text-secondary">Developer</div>
+                        </div>
+                        <span class="badge cl-badge-outline px-3 py-2 rounded-pill">ELDNET &amp; TESTQUA</span>
+                    </div>
+                </div>
+
+                <!-- TESTQUA-Only Member -->
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3 cl-testqua-row h-100">
+                        <div>
+                            <div class="fw-semibold text-dark">Ralph Puerto</div>
+                            <div class="small text-secondary">Quality Assurance &amp; Testing</div>
+                        </div>
+                        <span class="badge cl-bg-orange fw-semibold px-3 py-2 rounded-pill">
+                            TESTQUA Only
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructors -->
+            <h6 class="text-uppercase text-secondary fw-bold small mb-3">Course Instructors</h6>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 bg-white border cl-border-left">
+                        <div class="small text-secondary">ELDNET Instructor</div>
+                        <div class="fw-semibold text-dark">Sir Jhan Fontanar</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 bg-white border cl-border-left">
+                        <div class="small text-secondary">TESTQUA Instructor</div>
+                        <div class="fw-semibold text-dark">Sir Joshua Jakosalem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

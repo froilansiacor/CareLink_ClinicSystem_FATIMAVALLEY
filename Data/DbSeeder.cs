@@ -2,20 +2,11 @@ using ClinicSystem.Models;
 
 namespace ClinicSystem.Data
 {
-    /// <summary>
-    /// Fills empty tables with the sample data the old in-memory store had.
-    /// Runs every time the app starts, but only adds what is missing,
-    /// so it never creates duplicates and never touches records you added yourself.
-    ///
-    /// Logins:  admin / admin123
-    ///          drsantos, drreyes, drvillanueva, drmendoza, drfernandez / doctor123
-    ///          juan, maria / patient123
-    /// </summary>
+    
     public static class DbSeeder
     {
         public static void Seed(ApplicationDbContext db)
         {
-            // ---------- Doctors ----------
             if (!db.Doctors.Any())
             {
                 db.Doctors.AddRange(
@@ -27,7 +18,6 @@ namespace ClinicSystem.Data
                 db.SaveChanges();
             }
 
-            // ---------- Patients ----------
             if (!db.Patients.Any())
             {
                 db.Patients.AddRange(
@@ -46,7 +36,6 @@ namespace ClinicSystem.Data
             int DocId(string fullName) => doctors.First(d => d.FullName == fullName).DoctorId;
             int PatId(string first, string last) => patients.First(p => p.FirstName == first && p.LastName == last).PatientId;
 
-            // ---------- Logins (each one is added only if its username is missing) ----------
             void AddUser(string username, string password, string fullName, string role, int? patientId = null, int? doctorId = null)
             {
                 if (db.Users.Any(u => u.Username == username)) return;
@@ -74,7 +63,6 @@ namespace ClinicSystem.Data
 
             db.SaveChanges();
 
-            // ---------- Appointments (dates are relative to today, so Pending/Accepted ones are always upcoming) ----------
             if (!db.Appointments.Any())
             {
                 var d = DateTime.Today;
@@ -106,9 +94,7 @@ namespace ClinicSystem.Data
                 db.SaveChanges();
             }
 
-            // ---------- Consultation records ----------
-            // Completed appointments that have a comment or prescription but no record yet
-            // (covers the sample data and anything saved before this table existed).
+            
             var missing = db.Appointments
                 .Where(a => a.Status == AppointmentStatus.Completed &&
                             (a.DoctorComment != null || a.Prescription != null) &&

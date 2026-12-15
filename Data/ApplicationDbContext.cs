@@ -27,7 +27,7 @@ namespace ClinicSystem.Data
                 e.Ignore(p => p.FullName);
                 e.Ignore(p => p.Age);
 
-                // The app blocks deleting a patient who still has appointments
+                
                 e.HasMany(p => p.Appointments)
                  .WithOne(a => a.Patient)
                  .HasForeignKey(a => a.PatientId)
@@ -49,7 +49,7 @@ namespace ClinicSystem.Data
 
             modelBuilder.Entity<ConsultationRecord>(e =>
             {
-                // One record per appointment; it is removed together with its appointment
+                
                 e.HasIndex(c => c.AppointmentId).IsUnique();
                 e.HasOne(c => c.Appointment).WithOne()
                  .HasForeignKey<ConsultationRecord>(c => c.AppointmentId)
@@ -67,8 +67,6 @@ namespace ClinicSystem.Data
                 e.HasIndex(u => u.Username).IsUnique();
             });
 
-            // Sample data (doctors, patients, logins, appointments) is NOT in the migration.
-            // It is added when the app starts, by Data/DbSeeder.cs.
         }
     }
 }

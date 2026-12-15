@@ -14,7 +14,7 @@ namespace ClinicSystem.Controllers
 
         public IActionResult Index()
         {
-            // Dashboard numbers are only for admins
+            
             if (User.IsInRole("Admin"))
             {
                 ViewBag.PatientCount = _store.PatientCount;
@@ -25,7 +25,7 @@ namespace ClinicSystem.Controllers
             return View();
         }
 
-        // About and Contact are only for visitors; signed-in users go back to their own home page
+        
         public IActionResult About() => User.Identity.IsAuthenticated ? RedirectToAction(nameof(Index)) : View();
 
         public IActionResult Contact() => User.Identity.IsAuthenticated ? RedirectToAction(nameof(Index)) : View();

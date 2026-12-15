@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicSystem.Controllers
 {
-    // Doctor-only area: a doctor only ever sees and changes their own appointments
+    
     [Authorize(Roles = "Doctor")]
     public class DoctorPortalController : Controller
     {
@@ -18,7 +18,7 @@ namespace ClinicSystem.Controllers
 
         private int DoctorId => int.TryParse(User.FindFirst("DoctorId")?.Value, out var id) ? id : 0;
 
-        // Dashboard: pending requests first
+        
         public IActionResult Index(string tab = "Pending")
         {
             var doctor = _store.GetDoctor(DoctorId);
@@ -47,13 +47,13 @@ namespace ClinicSystem.Controllers
             return View(list.ToList());
         }
 
-        // One appointment: accept / decline, or write comment and prescription
+        
         public IActionResult Details(int id)
         {
             var appointment = _store.GetDoctorAppointment(id, DoctorId);
             if (appointment == null) return NotFound();
 
-            // Earlier visits of the same patient with this doctor
+            
             ViewBag.PastVisits = _store.GetDoctorAppointments(DoctorId)
                 .Where(a => a.PatientId == appointment.PatientId && a.AppointmentId != id)
                 .OrderByDescending(a => a.AppointmentDate)

@@ -14,12 +14,9 @@ namespace ClinicSystem.Controllers
             _store = store;
         }
 
-        // READ (list) - implemented
+       
         public IActionResult Index() => View(_store.GetDoctors());
 
-        // TODO: Details(int? id)            - show doctor profile + upcoming appointments
-        // TODO: Create() GET / POST         - add doctor (add AddDoctor to ClinicStore)
-        // TODO: Edit(int? id) GET / POST    - update doctor
-        // TODO: Delete(int? id) GET / POST  - delete doctor (block if appointments exist, like PatientsController)
+        
     }
 }

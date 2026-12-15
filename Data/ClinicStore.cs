@@ -5,11 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClinicSystem.Data
 {
-    /// <summary>
-    /// Data access for the clinic. Same methods as the old in-memory store,
-    /// but now every read and write goes to MySQL through ApplicationDbContext.
-    /// Registered as a scoped service (one per web request).
-    /// </summary>
+    
     public class ClinicStore
     {
         private readonly ApplicationDbContext _db;
@@ -19,13 +15,12 @@ namespace ClinicSystem.Data
             _db = db;
         }
 
-        // ---------- Users ----------
+        
 
         public static string Hash(string input) =>
             Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(input))).ToLowerInvariant();
 
-        // The role must match too, so a patient can't sign in through the admin form (and vice versa).
-        // MySQL's default collation ignores letter case, so the username match is not case-sensitive.
+        
         public User ValidateUser(string username, string password, string role)
         {
             var hash = Hash(password);
@@ -35,7 +30,7 @@ namespace ClinicSystem.Data
                 .FirstOrDefault(u => u.Role == role);
         }
 
-        // ---------- Patients ----------
+        
 
         public List<Patient> GetPatients(string search = null)
         {
@@ -75,7 +70,7 @@ namespace ClinicSystem.Data
             existing.Email = p.Email;
             existing.Address = p.Address;
 
-            // Keep the patient's login name in step with the record
+            
             foreach (var u in _db.Users.Where(u => u.PatientId == p.PatientId))
                 u.FullName = existing.FullName;
 
@@ -83,8 +78,7 @@ namespace ClinicSystem.Data
             return true;
         }
 
-        // Only Pending and Accepted appointments are "ongoing". Cancelled, declined and
-        // completed ones are history and must not stop the patient from being deleted.
+        
         public int ActiveAppointmentCount(int patientId) =>
             _db.Appointments.Count(a => a.PatientId == patientId &&
                 (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Accepted));
@@ -92,8 +86,7 @@ namespace ClinicSystem.Data
         public int HistoryCount(int patientId) =>
             _db.Appointments.Count(a => a.PatientId == patientId);
 
-        // Deletes the patient together with their history (past appointments, consultation
-        // records) and their login. Call ActiveAppointmentCount first: this does not check it.
+        
         public bool DeletePatient(int id)
         {
             var patient = _db.Patients.FirstOrDefault(p => p.PatientId == id);
@@ -109,12 +102,12 @@ namespace ClinicSystem.Data
             return true;
         }
 
-        // ---------- Doctors ----------
+        
 
         public List<Doctor> GetDoctors() =>
             _db.Doctors.OrderBy(d => d.FullName).ToList();
 
-        // Creates the doctor record and the Doctor login together (all or nothing)
+        
         public User RegisterDoctor(DoctorRegisterViewModel m)
         {
             using var tx = _db.Database.BeginTransaction();
@@ -127,7 +120,7 @@ namespace ClinicSystem.Data
                 Email = string.IsNullOrWhiteSpace(m.Email) ? null : m.Email.Trim()
             };
             _db.Doctors.Add(doctor);
-            _db.SaveChanges(); // gives the doctor its DoctorId
+            _db.SaveChanges(); 
 
             var user = new User
             {
@@ -147,7 +140,7 @@ namespace ClinicSystem.Data
         public Doctor GetDoctor(int id) =>
             _db.Doctors.FirstOrDefault(d => d.DoctorId == id);
 
-        // ---------- Appointments ----------
+        
 
         private IQueryable<Appointment> AppointmentsWithPeople() =>
             _db.Appointments.Include(a => a.Patient).Include(a => a.Doctor);
@@ -179,7 +172,7 @@ namespace ClinicSystem.Data
             existing.Status = a.Status;
             existing.Notes = a.Notes;
 
-            // Keep the consultation record pointing at the right people
+            
             var record = _db.ConsultationRecords.FirstOrDefault(c => c.AppointmentId == a.AppointmentId);
             if (record != null) { record.PatientId = a.PatientId; record.DoctorId = a.DoctorId; }
 
@@ -196,7 +189,7 @@ namespace ClinicSystem.Data
             return true;
         }
 
-        // Same doctor, same time, not cancelled or declined
+        
         public bool HasConflict(Appointment a) =>
             _db.Appointments.Any(x =>
                 x.DoctorId == a.DoctorId &&
@@ -205,12 +198,12 @@ namespace ClinicSystem.Data
                 x.Status != AppointmentStatus.Declined &&
                 x.AppointmentId != a.AppointmentId);
 
-        // ---------- Registration and patient self-service ----------
+        
 
         public bool UsernameExists(string username) =>
             _db.Users.Any(u => u.Username == username);
 
-        // Creates the patient record and the login together (all or nothing)
+        
         public User RegisterPatient(RegisterViewModel m)
         {
             using var tx = _db.Database.BeginTransaction();
@@ -226,7 +219,7 @@ namespace ClinicSystem.Data
                 Address = string.IsNullOrWhiteSpace(m.Address) ? null : m.Address.Trim()
             };
             _db.Patients.Add(patient);
-            _db.SaveChanges(); // gives the patient its PatientId
+            _db.SaveChanges(); 
 
             var user = new User
             {
@@ -243,7 +236,7 @@ namespace ClinicSystem.Data
             return user;
         }
 
-        // A patient can only cancel their own Pending or Accepted appointment
+       
         public bool CancelPatientAppointment(int id, int patientId)
         {
             var a = _db.Appointments.FirstOrDefault(x => x.AppointmentId == id && x.PatientId == patientId);
@@ -254,12 +247,11 @@ namespace ClinicSystem.Data
             return true;
         }
 
-        // ---------- Doctor portal ----------
+        
 
         public List<Appointment> GetDoctorAppointments(int doctorId) =>
             AppointmentsWithPeople().Where(a => a.DoctorId == doctorId).ToList();
 
-        // Returns null when the appointment does not belong to this doctor
         public Appointment GetDoctorAppointment(int id, int doctorId) =>
             AppointmentsWithPeople().FirstOrDefault(x => x.AppointmentId == id && x.DoctorId == doctorId);
 
@@ -273,8 +265,6 @@ namespace ClinicSystem.Data
             return true;
         }
 
-        // Saves the doctor's comment and prescription on the appointment (the patient reads these)
-        // and also keeps the full consultation record (diagnosis, follow-up) in its own table.
         public bool SaveConsultation(int id, int doctorId, string diagnosis, string comment, string prescription,
                                      DateTime? followUpDate, bool markCompleted)
         {
@@ -312,7 +302,6 @@ namespace ClinicSystem.Data
         public ConsultationRecord? GetConsultationRecord(int appointmentId) =>
             _db.ConsultationRecords.FirstOrDefault(c => c.AppointmentId == appointmentId);
 
-        // A patient's medical history, newest first
         public List<ConsultationRecord> GetPatientConsultations(int patientId) =>
             _db.ConsultationRecords
                 .Include(c => c.Doctor)
@@ -321,7 +310,6 @@ namespace ClinicSystem.Data
                 .OrderByDescending(c => c.CreatedAt)
                 .ToList();
 
-        // ---------- Dashboard counters ----------
 
         public int PatientCount => _db.Patients.Count();
         public int DoctorCount => _db.Doctors.Count();
